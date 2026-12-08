@@ -1,0 +1,25 @@
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.highlights { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); gap: var(--gap); }
+.highlightsSingle { display: grid; gap: var(--gap); }
+.secondary { display: grid; gap: var(--gap); grid-auto-rows: 1fr; }
+.card, .hero, .compact { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); min-width: 0; }
+.cardLink { display: block; height: 100%; border-radius: inherit; }
+.cardLink:hover h3, .compact a:hover { text-decoration: underline; text-underline-offset: .17em; }
+.visual { aspect-ratio: 2.35; background: linear-gradient(125deg, #e5e7e4, #f0f1ee); overflow: hidden; border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; }
+.visual img { width: 100%; height: 100%; object-fit: cover; }
+.hero .visual { aspect-ratio: 2.55; }
+.body, .compact { padding: 1.2rem; }
+.body :is(h2, h3), .compact :is(h2, h3) { font-size: 1.17rem; margin: .42rem 0; line-height: 1.22; }
+.hero .body { padding: clamp(1.2rem, 2vw, 1.9rem); }
+.hero .body h3 { font-size: clamp(1.6rem, 3vw, 2.55rem); letter-spacing: -.035em; }
+.body p, .compact p { color: var(--muted); margin: .35rem 0 .6rem; }
+.body time { color: var(--muted); font-size: .88rem; }
+.secondary .cardLink { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); }
+.secondary .visual { aspect-ratio: auto; min-height: 8rem; border-radius: calc(var(--radius) - 1px) 0 0 calc(var(--radius) - 1px); }
+.live { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: #20221f; color: white; border-radius: var(--radius); padding: 1rem 1.2rem; margin-block-end: 1.75rem; }
+.live strong { display: block; font-size: 1.12rem; }
+.live span { font-size: .88rem; }
+.onAir { display: flex; align-items: center; gap: .42rem; color: #f9e381; font-weight: 650; }
+.onAir i { width: .46rem; height: .46rem; border-radius: 50%; background: var(--accent); }
+@media (max-width: 800px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .highlights { grid-template-columns: 1fr; } .secondary { grid-template-columns: repeat(2, minmax(0, 1fr)); } .secondary .cardLink { display: block; } .secondary .visual { aspect-ratio: 2.35; min-height: unset; border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; } }
+@media (max-width: 530px) { .grid, .secondary { grid-template-columns: 1fr; } .live { align-items: flex-start; flex-direction: column; } }
