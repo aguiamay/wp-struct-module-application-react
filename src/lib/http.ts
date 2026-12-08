@@ -20,10 +20,10 @@ export function responseProblem(status: number): Problem {
 }
 
 export function apiUrl(base: string, route: string, parts: Record<string, string | number> = {},
-  query: Record<string, string | number | undefined> = {}) {
-  const verified = safeHttps(base);
-  if (!verified) throw new ApiError('configuration');
-  const url = new URL(verified);
+  query: Record<string, string | number | undefined> = {}, allowLocalHttp = false) {
+  const loopback = allowLocalHttp && /^http:\/\/127\.0\.0\.1(?::\d+)?\//.test(base) && !/[\s\\]/u.test(base);
+  const url = URL.parse((loopback ? base : safeHttps(base)) ?? '');
+  if (!url) throw new ApiError('configuration');
   if (!url.pathname.replace(/\/$/, '').endsWith('/wp-json/blog-hub/communications/v1') || url.search || url.hash) {
     throw new ApiError('configuration');
   }

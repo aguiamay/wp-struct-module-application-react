@@ -41,6 +41,12 @@ curl --cacert "$(mkcert -CAROOT)/rootCA.pem" --include \
   'https://blog-hub.ddev.site/wp-json/blog-hub/communications/v1/audiences'
 ```
 
+### HTTP em loopback no desenvolvimento
+
+Em um WordPress local que já serve os dados autenticados por HTTP, defina `BLOG_HUB_ALLOW_LOCAL_HTTP=1` e use uma base como `http://127.0.0.1:8088/wp-json/blog-hub/communications/v1` em `.env.local`. Reinicie com `npm run dev`. A exceção vale apenas para essa origin de loopback IPv4 em modo de desenvolvimento. Use dados e credenciais descartáveis.
+
+O tema Blog Hub distribuído exige HTTPS nos endpoints de dados. Se `GET /audiences` devolver `403 bh_cc_https_required`, o WordPress precisa receber a requisição por HTTPS, por exemplo por um proxy local. Confira o endpoint de dados. A resposta do índice do namespace pode conter apenas metadados de descoberta. [Contrato HTTP](../../www/wp-content/docs/api.md#contrato-http)
+
 ## Rotas e arquitetura
 
 O navegador navega no Next.js. Server Components consultam o WordPress em HTTPS com HTTP Basic e Application Password. O cliente usa `server-only`, destino configurado no servidor, timeout de 8 segundos, rejeição de redirects e `cache: no-store`. O frontend devolve mensagens de interface sem incluir o corpo bruto das falhas. A configuração usa Next.js 16, React 19, TypeScript strict, ESLint e CSS Modules. A troca de público, o compartilhamento e a recuperação de erros usam Client Components.

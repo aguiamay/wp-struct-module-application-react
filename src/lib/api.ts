@@ -20,7 +20,8 @@ export function displayTimezone() {
 export async function read<P extends Path>(path: P, query?: Values, params?: Record<string, string | number>): Promise<Reply<P>> {
   const { BLOG_HUB_API_URL: base, BLOG_HUB_API_USER: user, BLOG_HUB_API_PASSWORD: password } = process.env;
   if (!base || !user?.trim() || user.includes(':') || !password?.trim()) throw new ApiError('configuration');
-  const url = apiUrl(base, path, params, query);
+  const allowLocalHttp = process.env.NODE_ENV === 'development' && process.env.BLOG_HUB_ALLOW_LOCAL_HTTP === '1';
+  const url = apiUrl(base, path, params, query, allowLocalHttp);
   const signal = AbortSignal.timeout(8000);
   let response: Response;
   try {

@@ -25,6 +25,17 @@ test('distinguishes authentication, authorization, input, missing and server fai
   assert.deepEqual([400,401,403,404,500,302].map(responseProblem), ['invalid','authentication','authorization','missing','unavailable','unexpected']);
 });
 
+test('requires explicit opt-in for HTTP to the IPv4 loopback literal', () => {
+  const path = '/wp-json/blog-hub/communications/v1';
+  const local = 'http://127.0.0.1:8088' + path;
+  assert.throws(() => apiUrl(local, '/audiences'), ApiError);
+  assert.equal(apiUrl(local, '/audiences', {}, {}, true).href, local + '/audiences');
+  for (const origin of ['http://127.0.0.1.example.invalid', 'http://127.0.0.1:80@other.invalid',
+    'http://localhost', 'http://192.168.0.2', 'http://127.0.0.1:99999']) {
+    assert.throws(() => apiUrl(origin + path, '/audiences', {}, {}, true), ApiError);
+  }
+});
+
 test('selects an existing audience and maps semantic menu items', () => {
   const pj = { id: 1, name: 'PJ', slug: 'pj' };
   const pf = { id: 2, name: 'PF', slug: 'pf' };
